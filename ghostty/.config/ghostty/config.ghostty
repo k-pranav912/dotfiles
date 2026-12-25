@@ -23,3 +23,13 @@ shell-integration-features = no-cursor
 
 # pane behavior
 confirm-close-surface = false
+
+# ssh shell-integration
+shell-integration-features = ssh-env,ssh-terminfo
+
+# new window behavior
+working-directory = home
+window-inherit-working-directory = false
+
+# Load OS-specific overrides if it exsits
+config-file = ?os-override.ghostty
