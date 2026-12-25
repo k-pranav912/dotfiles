@@ -75,13 +75,17 @@ vim.api.nvim_create_autocmd('BufWritePre',{
 })
 
 -- setup ocaml
+vim.filetype.add({
+  extension = {
+    re = 'reason',
+    rei = 'reason',
+  },
+})
+
 vim.lsp.config('ocamllsp', {
   cmd = { 'ocamllsp' },
   filetypes = {
     'ocaml',
-    'ocaml.interface',
-    'ocaml.menhir',
-    'ocaml.ocamllex',
     'dune',
     'reason'
   },
