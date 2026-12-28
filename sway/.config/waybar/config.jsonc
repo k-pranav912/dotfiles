@@ -1,6 +1,6 @@
 // -*- mode: jsonc -*-
 {
-    // "layer": "top", // Waybar at top layer
+    "layer": "top",
     // "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 30, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
@@ -8,13 +8,15 @@
     // Choose the order of the modules
     "modules-left": [
         "niri/workspaces",
+        "umbriel/workspaces",
         "sway/workspaces",
         "sway/mode",
         "sway/scratchpad"
     ],
     "modules-center": [
         "sway/window",
-        "niri/window"
+        "niri/window",
+        "umbriel/window"
     ],
     "modules-right": [
         "idle_inhibitor",
