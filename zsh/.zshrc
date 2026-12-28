@@ -20,6 +20,9 @@ if [ ! -d "$ZINIT_HOME" ]; then
 fi
 
 # Source/Load zinit
+typeset -gA ZINIT
+ZINIT[ZCOMPDUMP_PATH]="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+[[ -d "${ZINIT[ZCOMPDUMP_PATH]:h}" ]] || mkdir -p -- "${ZINIT[ZCOMPDUMP_PATH]:h}"
 source "${ZINIT_HOME}/zinit.zsh"
 
 # Add in Powerlevel10k
@@ -32,7 +35,7 @@ zinit light zsh-users/zsh-completions
 zinit light Aloxaf/fzf-tab
 
 # Load completions
-autoload -Uz compinit && compinit
+autoload -Uz compinit && compinit -d "${ZINIT[ZCOMPDUMP_PATH]}"
 
 zinit cdreplay -q
 
