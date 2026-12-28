@@ -199,7 +199,7 @@ layout {
         // If you enable the border, you probably want to disable the focus ring.
         // off
 
-        width 1
+        width 2
         // active-color "#ffc87f"
         active-color "#7fc8ff"
         inactive-color "#505050"
@@ -311,7 +311,7 @@ hotkey-overlay {
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -339,6 +339,14 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width { proportion 0.5; }
+}
+
+// Window rule for Ghostty
+// Start off at 50% width, and 100% height
+window-rule {
+  match app-id="com.mitchellh.ghostty"
+  default-column-width { proportion 0.5; }
+  default-window-height { proportion 1.0; }
 }
 
 // btop open window to fullscreen
